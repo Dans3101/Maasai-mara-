@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BadgeCheck, Loader2, Mail, User } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, CreditCard, Loader2, Mail, User } from 'lucide-react';
 import type {
   PortalView,
   SignUpFormValues,
@@ -12,7 +12,7 @@ import { TextInputField } from './TextInputField';
 
 interface SignUpViewProps {
   onNavigate: (view: PortalView) => void;
-  onAccountActivated: (identifier: string) => void;
+  onAccountActivated: (identifier: string, firstName: string) => void;
 }
 
 export const SignUpView: React.FC<SignUpViewProps> = ({
@@ -24,6 +24,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({
     fullName: '',
     email: '',
     role: 'student',
+    feeBalance: '295,063.12',
     password: '',
     confirmPassword: '',
   });
@@ -60,16 +61,25 @@ export const SignUpView: React.FC<SignUpViewProps> = ({
     setIsSubmitting(true);
 
     const cleanId = values.identifier.trim().toUpperCase();
+    const fullNameClean = values.fullName.trim();
+    const firstName = fullNameClean.split(' ')[0] || fullNameClean;
+    const balanceClean = values.feeBalance.trim() || '295,063.12';
+
+    try {
+      window.localStorage.setItem(`mmarau_name_${cleanId}`, firstName);
+      window.localStorage.setItem(`mmarau_balance_${cleanId}`, balanceClean);
+    } catch {
+      // Ignore storage errors
+    }
 
     window.setTimeout(() => {
       setIsSubmitting(false);
-      // Never store or transmit passwords
       setValues((prev) => ({
         ...prev,
         password: '',
         confirmPassword: '',
       }));
-      onAccountActivated(cleanId);
+      onAccountActivated(cleanId, firstName);
     }, 450);
   };
 
@@ -89,7 +99,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({
           Activate Portal Account
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-[#57534E]">
-          Register your Student or Employee number to set up portal access in this interactive demo.
+          Register your Student or Employee number, custom fee balance, and set up portal access in this interactive demo.
         </p>
       </div>
 
@@ -169,6 +179,18 @@ export const SignUpView: React.FC<SignUpViewProps> = ({
           error={errors.email}
           disabled={isSubmitting}
           icon={<Mail className="h-4 w-4" />}
+        />
+
+        <TextInputField
+          id="signup-balance"
+          name="feeBalance"
+          label="Initial Fee Balance (KES)"
+          value={values.feeBalance}
+          onChange={(val) => handleFieldChange('feeBalance', val)}
+          placeholder="e.g., 295,063.12"
+          disabled={isSubmitting}
+          icon={<CreditCard className="h-4 w-4" />}
+          hint="Customize your fee balance to appear on your portal dashboard."
         />
 
         <PasswordInputField

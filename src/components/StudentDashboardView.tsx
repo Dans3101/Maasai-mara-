@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Bell,
   BookOpen,
@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import type { PortalView } from '../types/auth';
 
-const SEAL_IMAGE_URL = '/public/assets/aistudio/Screenshot_20261210_192559_Chrome_27d7f9f6.jpg';
+const OFFICIAL_LOGO_URL = '/assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
 
 interface StudentDashboardViewProps {
   identifier: string;
@@ -37,8 +37,30 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
 }) => {
   const [sidebarFolded, setSidebarFolded] = useState(false);
   const [activeMenu, setActiveMenu] = useState('Dashboard');
+  const [displayName, setDisplayName] = useState('Musembi');
+  const [feeBalance, setFeeBalance] = useState('295,063.12');
 
-  const displayName = identifier.includes('/') ? 'Musembi' : identifier || 'Musembi';
+  useEffect(() => {
+    try {
+      const cleanId = identifier.trim().toUpperCase();
+      const savedName = window.localStorage.getItem(`mmarau_name_${cleanId}`);
+      if (savedName) {
+        setDisplayName(savedName);
+      } else if (identifier && !identifier.includes('/')) {
+        const cap = identifier.charAt(0).toUpperCase() + identifier.slice(1).toLowerCase();
+        setDisplayName(cap);
+      } else if (identifier) {
+        setDisplayName('Student');
+      }
+
+      const savedBalance = window.localStorage.getItem(`mmarau_balance_${cleanId}`);
+      if (savedBalance) {
+        setFeeBalance(savedBalance);
+      }
+    } catch {
+      // fallback
+    }
+  }, [identifier]);
 
   const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard },
@@ -110,9 +132,9 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#D4A373] bg-white">
                   <img
-                    src={SEAL_IMAGE_URL}
+                    src={OFFICIAL_LOGO_URL}
                     alt="MMU Seal"
-                    className="absolute -top-0.5 -left-0.5 h-9 w-9 max-w-none object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
                 <span className="font-serif text-xs font-bold tracking-tight truncate">
@@ -123,9 +145,9 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
               <div className="mx-auto">
                 <div className="relative h-8 w-8 overflow-hidden rounded-full border border-[#D4A373] bg-white">
                   <img
-                    src={SEAL_IMAGE_URL}
+                    src={OFFICIAL_LOGO_URL}
                     alt="MMU Seal"
-                    className="absolute -top-0.5 -left-0.5 h-9 w-9 max-w-none object-cover"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
               </div>
@@ -304,7 +326,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                             {unit.code}
                           </td>
                           <td className="px-6 py-3.5">
-                            <span className="inline-flex items-center rounded-full bg-[#14532D]/10 px-2.5 py-0.5 text-xs font-semibold text-[#14532D]">
+                            <span className="font-semibold text-[#1C1917]">
                               {unit.status}
                             </span>
                           </td>
@@ -318,7 +340,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
 
             {/* Right Column (Pure Blue Fee Balance, Session, Hostel Info) */}
             <div className="space-y-6 lg:col-span-4 min-w-0">
-              {/* Fee Balance Card - Pure Vibrant Blue with white pill badge */}
+              {/* Fee Balance Card - Pure Vibrant Blue displaying dynamic fee balance */}
               <div className="relative overflow-hidden rounded-2xl bg-[#0056B3] p-6 text-white shadow-md">
                 <div className="flex items-start justify-between">
                   <div>
@@ -332,7 +354,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                 </div>
                 <div className="mt-6">
                   <p className="text-xl font-bold tracking-tight sm:text-2xl font-mono">
-                    KES<br />295,0<br />63.12
+                    KES<br />{feeBalance}
                   </p>
                 </div>
               </div>

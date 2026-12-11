@@ -28,6 +28,7 @@ export interface SignUpFormValues {
   fullName: string;
   email: string;
   role: 'student' | 'staff';
+  feeBalance: string;
   password: string;
   confirmPassword: string;
 }

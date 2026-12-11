@@ -5,6 +5,8 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const OFFICIAL_LOGO_PATH = '/public/assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
+
 export default defineConfig(() => {
   return {
     base: './',
@@ -26,22 +28,10 @@ export default defineConfig(() => {
           scope: './',
           icons: [
             {
-              src: '/pwa-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
+              src: OFFICIAL_LOGO_PATH,
+              sizes: '192x192 512x512',
+              type: 'image/jpeg',
+              purpose: 'any maskable',
             },
           ],
         },
@@ -65,6 +55,12 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Also copy public/assets for PWA
+          const publicAssets = path.resolve(__dirname, 'public/assets');
+          const distPublicAssets = path.resolve(distDir, 'public/assets');
+          if (fs.existsSync(publicAssets)) {
+            fs.cpSync(publicAssets, distPublicAssets, {recursive: true, force: true});
           }
         },
       },
