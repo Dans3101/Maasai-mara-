@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  /* Maasai Mara University Institutional Palette */
+  --color-mmu-crimson: #9E1B32;
+  --color-mmu-crimson-dark: #7A1224;
+  --color-mmu-forest: #14532D;
+  --color-mmu-forest-light: #166534;
+  --color-mmu-gold: #C89B3C;
+  --color-mmu-gold-bright: #D9A74A;
+  --color-mmu-paper: #FCFAF7;
+  --color-mmu-ink: #1C1917;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

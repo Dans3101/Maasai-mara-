@@ -1,0 +1,6 @@
+{
+  "name": "Maasai Mara University Portal",
+  "description": "Student and Staff Portal Login interface for Maasai Mara University — Knowledge for Prosperity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
