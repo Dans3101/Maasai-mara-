@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import type { PortalView } from '../types/auth';
 
-const OFFICIAL_LOGO_URL = '/assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
+const OFFICIAL_LOGO_URL = './assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
 
 interface StudentDashboardViewProps {
   identifier: string;
@@ -340,7 +340,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
 
             {/* Right Column (Pure Blue Fee Balance, Session, Hostel Info) */}
             <div className="space-y-6 lg:col-span-4 min-w-0">
-              {/* Fee Balance Card - Pure Vibrant Blue displaying dynamic fee balance */}
+              {/* Fee Balance Card - Pure Vibrant Blue with white pill badge */}
               <div className="relative overflow-hidden rounded-2xl bg-[#0056B3] p-6 text-white shadow-md">
                 <div className="flex items-start justify-between">
                   <div>

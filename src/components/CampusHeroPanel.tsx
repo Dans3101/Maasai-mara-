@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { GraduationCap } from 'lucide-react';
 
-const GATE_IMAGE_URL = '/assets/aistudio/Screenshot_20261210_192119_Chrome_2b591acf.jpg';
+const GATE_IMAGE_URL = './assets/aistudio/Screenshot_20261210_192119_Chrome_2b591acf.jpg';
 
 export const CampusHeroPanel: React.FC = () => {
   const [imageError, setImageError] = useState(false);

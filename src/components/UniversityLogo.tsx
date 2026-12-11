@@ -5,7 +5,7 @@ interface UniversityLogoProps {
   onClick?: () => void;
 }
 
-const OFFICIAL_LOGO_URL = '/assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
+const OFFICIAL_LOGO_URL = './assets/aistudio/Screenshot_20261211_073015_PDF_Reader_-_Hi_Read_344d78a8.jpg';
 
 export const UniversityLogo: React.FC<UniversityLogoProps> = ({
   onClick,
